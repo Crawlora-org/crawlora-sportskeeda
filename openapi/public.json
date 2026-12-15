@@ -1,0 +1,6473 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "newsplatform.ArticleResponse": {
+      "properties": {
+        "authors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries the page data the fields above do not model, so nothing\nthe publisher sends is dropped: \"json_ld\" (the NewsArticle node minus the\nkeys surfaced above, including full author and image objects, keywords,\npublisher, isAccessibleForFree, wordCount, ...), \"json_ld_nodes\" (every\nother JSON-LD node on the page), \"meta\" (every named meta tag: og:*,\ntwitter:*, article:*, parsely/sailthru, ...; a repeated name is an\narray), \"links\" (canonical, alternate, amphtml, prev/next, author, ...\nlink tags), \"page\" (html lang, title, h1), and \"body\" (images with\ncaptions, videos and embeds, in-text links, headings, tags, related\nlinks, bylines and time elements). Omitted when empty.",
+          "type": "object"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "paragraphs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "paywalled": {
+          "description": "Paywalled is true when the publisher serves only a teaser of this\narticle to anonymous readers, so Paragraphs is a partial body rather than\nthe full text. It is omitted when the full public body was returned.",
+          "type": "boolean"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "section": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "newsplatform.HeadlineItem": {
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries the part of the upstream feed entry (or hub card) that the\nfields above do not model: RSS/Atom children such as category, guid,\ncontent:encoded, media:*, dc:* and enclosure attributes, keyed by the\nelement name with its namespace prefix, attributes as \"@name\" and text\nbeside attributes as \"#text\". Omitted when the entry carries nothing\nelse.",
+          "type": "object"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "newsplatform.NewsResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the feed-level fields (RSS channel or Atom feed title,\ndescription, language, lastBuildDate, generator, image, links and\nnamespaced children) under \"channel\" or \"feed\". Omitted for hub pages\nthat are not an RSS/Atom feed.",
+          "type": "object"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/newsplatform.HeadlineItem"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.articleResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/newsplatform.ArticleResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.newsResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/newsplatform.NewsResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaAuthorResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.AuthorResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaCollegeBasketballScheduleOptionsResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.CollegeBasketballScheduleOptionsResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaCollegeBasketballScheduleResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.CollegeBasketballScheduleResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaCricketCommentaryResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.CricketCommentaryResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaCricketMatchResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.CricketMatchResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaDepthChartResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.DepthChartResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaDraftPicksOptionsResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.DraftPicksOptionsResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaDraftPicksResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.DraftPicksResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaEventCalendarOptionsResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.EventCalendarOptionsResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaEventCalendarResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.EventCalendarResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaFeedResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.FeedResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaFootballDataResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.FootballDataResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaFootballOptionsResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.FootballOptionsResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaGuessingGameEntitiesResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.GuessingGameEntitiesResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaGuessingGameResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.GuessingGameDataResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaGuessingGamesResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.GuessingGamesResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaNBAQueriesResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.NBAQueriesResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaPageOptionsResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.PageOptionsResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaPlayerStatsResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.PlayerStatsResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaProfileResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.ProfileResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaQuizCategoriesResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.QuizCategoriesResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaQuizResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.QuizResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaQuizzesResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.QuizzesResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaSalaryCapResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.SalaryCapResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaSectionsResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.SectionsResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaSitemapItemsResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.SitemapItemsResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaSitemapsResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.SitemapsResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaStandingsOptionsResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.StandingsOptionsResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaTablesResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.TablesResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaTaxonomySearchResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.TaxonomySearchResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaTopicResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.TopicResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaTradeValuesResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.TradeValuesResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaTransactionsOptionsResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.TransactionsOptionsResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaTransactionsResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.TransactionsResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaVideoResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.VideoResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaVideosResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.VideosResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaWikiActivityResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.WikiActivityResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaWikiArticleResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.WikiArticleResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaWikiCategoriesResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.WikiCategoriesResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaWikiContributorsResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.WikiContributorsResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaWikiIssuesResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.WikiIssuesResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaWikiOptionsResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.WikiOptionsResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaWikiPagesResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.WikiPagesResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sportskeedaWikiSummaryResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportskeeda.WikiSummaryResponse"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.AuthorResponse": {
+      "properties": {
+        "articles": {
+          "items": {
+            "$ref": "#/definitions/newsplatform.HeadlineItem"
+          },
+          "type": "array"
+        },
+        "biography": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries the profile page data the fields above do not model: every\nJSON-LD node, every named meta tag, link tags, page chrome, the main\ncontent's images, headings, bio links and time elements, and contact and\nsocial links (see newsplatform.AuthorPageExtras). Omitted when empty.",
+          "type": "object"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.CalendarEvent": {
+      "properties": {
+        "branding_logo": {
+          "type": "string"
+        },
+        "branding_text": {
+          "type": "string"
+        },
+        "branding_text_color": {
+          "type": "string"
+        },
+        "card_background": {
+          "type": "string"
+        },
+        "card_background_color": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "duration_days": {
+          "type": "integer"
+        },
+        "end_date": {
+          "example": "2026-10-17",
+          "type": "string"
+        },
+        "image_links": {
+          "type": "string"
+        },
+        "invert_text_color": {
+          "type": "string"
+        },
+        "month": {
+          "example": "2026-09",
+          "type": "string"
+        },
+        "month_label": {
+          "example": "September 2026",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "open_link": {
+          "type": "string"
+        },
+        "sport": {
+          "type": "string"
+        },
+        "start_date": {
+          "example": "2026-09-27",
+          "type": "string"
+        },
+        "venue": {
+          "type": "string"
+        },
+        "videos": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.CollegeBasketballConference": {
+      "properties": {
+        "abbr": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.CollegeBasketballDivision": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.CollegeBasketballLeader": {
+      "properties": {
+        "player_id": {
+          "type": "integer"
+        },
+        "player_name": {
+          "type": "string"
+        },
+        "player_slug": {
+          "type": "string"
+        },
+        "value": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.CollegeBasketballLocation": {
+      "properties": {
+        "abbreviation": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.CollegeBasketballScheduleGame": {
+      "properties": {
+        "away_team": {
+          "$ref": "#/definitions/sportskeeda.CollegeBasketballTeam"
+        },
+        "end_date": {
+          "type": "string"
+        },
+        "event_id": {
+          "type": "integer"
+        },
+        "event_type_id": {
+          "type": "integer"
+        },
+        "has_score": {
+          "type": "boolean"
+        },
+        "home_team": {
+          "$ref": "#/definitions/sportskeeda.CollegeBasketballTeam"
+        },
+        "is_tba": {
+          "type": "boolean"
+        },
+        "loser_high": {
+          "$ref": "#/definitions/sportskeeda.CollegeBasketballLeader"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "tv_stations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "venue": {
+          "$ref": "#/definitions/sportskeeda.CollegeBasketballVenue"
+        },
+        "winner_high": {
+          "$ref": "#/definitions/sportskeeda.CollegeBasketballLeader"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.CollegeBasketballScheduleOptionsResponse": {
+      "properties": {
+        "conference_filter_supported": {
+          "type": "boolean"
+        },
+        "date": {
+          "type": "string"
+        },
+        "date_end": {
+          "type": "string"
+        },
+        "date_start": {
+          "type": "string"
+        },
+        "season": {
+          "type": "integer"
+        },
+        "season_name": {
+          "type": "string"
+        },
+        "seasons": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.CollegeBasketballScheduleResponse": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "games": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.CollegeBasketballScheduleGame"
+          },
+          "type": "array"
+        },
+        "season": {
+          "type": "integer"
+        },
+        "season_name": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "no_games"
+          ],
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.CollegeBasketballTeam": {
+      "properties": {
+        "abbr": {
+          "type": "string"
+        },
+        "conference": {
+          "$ref": "#/definitions/sportskeeda.CollegeBasketballConference"
+        },
+        "division": {
+          "$ref": "#/definitions/sportskeeda.CollegeBasketballDivision"
+        },
+        "is_winner": {
+          "type": "boolean"
+        },
+        "location": {
+          "type": "string"
+        },
+        "location_type": {
+          "type": "string"
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "score": {
+          "type": "integer"
+        },
+        "team_id": {
+          "type": "integer"
+        },
+        "team_name": {
+          "type": "string"
+        },
+        "team_slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.CollegeBasketballVenue": {
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "$ref": "#/definitions/sportskeeda.CollegeBasketballLocation"
+        },
+        "name": {
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/definitions/sportskeeda.CollegeBasketballLocation"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.CricketCommentaryResponse": {
+      "properties": {
+        "commentary": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "cursor": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.CricketMatchResponse": {
+      "properties": {
+        "commentary": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "competition_id": {},
+        "datetime": {
+          "type": "integer"
+        },
+        "day": {
+          "type": "string"
+        },
+        "game_format": {
+          "type": "integer"
+        },
+        "game_type": {
+          "type": "string"
+        },
+        "in_play": {
+          "type": "boolean"
+        },
+        "info": {
+          "type": "string"
+        },
+        "innings": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "match_id": {
+          "type": "string"
+        },
+        "match_number": {},
+        "match_number_with_format": {
+          "type": "string"
+        },
+        "match_status": {
+          "type": "string"
+        },
+        "now_batting": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "now_bowling": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "score_strip": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "series": {
+          "type": "string"
+        },
+        "series_keeda_slug": {
+          "type": "string"
+        },
+        "session": {
+          "type": "string"
+        },
+        "short_title": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "squad": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "toss_decision": {
+          "type": "string"
+        },
+        "toss_won_by": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "integer"
+        },
+        "venue": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.DataTable": {
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "$ref": "#/definitions/sportskeeda.TableCell"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.DepthChartPosition": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "players": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.PageView"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.DepthChartResponse": {
+      "properties": {
+        "slug": {
+          "type": "string"
+        },
+        "teams": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.DepthChartTeam"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.DepthChartTeam": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "positions": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.DepthChartPosition"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.DraftPick": {
+      "properties": {
+        "college": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "overall_pick": {
+          "type": "string"
+        },
+        "position": {
+          "type": "string"
+        },
+        "round": {
+          "type": "string"
+        },
+        "round_pick": {
+          "type": "string"
+        },
+        "team_code": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.DraftPicksOptionsResponse": {
+      "properties": {
+        "positions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rounds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "team": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "years": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.DraftPicksResponse": {
+      "properties": {
+        "has_more": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "picks": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.DraftPick"
+          },
+          "type": "array"
+        },
+        "position": {
+          "type": "string"
+        },
+        "q": {
+          "type": "string"
+        },
+        "round": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "team": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.EventCalendarOptionsResponse": {
+      "properties": {
+        "regions": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.EventCalendarRegionOptions"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.EventCalendarRegionOptions": {
+      "properties": {
+        "months": {
+          "example": [
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "region": {
+          "enum": [
+            "us",
+            "india"
+          ],
+          "type": "string"
+        },
+        "sports": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.EventCalendarResponse": {
+      "properties": {
+        "end_date": {
+          "type": "string"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.CalendarEvent"
+          },
+          "type": "array"
+        },
+        "months": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "region": {
+          "enum": [
+            "us",
+            "india"
+          ],
+          "type": "string"
+        },
+        "sport": {
+          "type": "string"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.FeedItem": {
+      "properties": {
+        "age": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "section": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.FeedResponse": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.FeedItem"
+          },
+          "type": "array"
+        },
+        "next_page": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.FootballDataResponse": {
+      "properties": {
+        "event": {
+          "type": "string"
+        },
+        "event_name": {
+          "type": "string"
+        },
+        "matchday": {
+          "type": "string"
+        },
+        "matchday_name": {
+          "type": "string"
+        },
+        "matches": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.FootballFixture"
+          },
+          "type": "array"
+        },
+        "next_matchday": {
+          "type": "string"
+        },
+        "previous_matchday": {
+          "type": "string"
+        },
+        "standings": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.FootballStanding"
+          },
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "no_matches"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.FootballEvent": {
+      "properties": {
+        "logo": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.FootballFixture": {
+      "properties": {
+        "away": {
+          "type": "string"
+        },
+        "away_score": {
+          "type": "string"
+        },
+        "away_slug": {
+          "type": "string"
+        },
+        "datetime": {
+          "type": "string"
+        },
+        "home": {
+          "type": "string"
+        },
+        "home_score": {
+          "type": "string"
+        },
+        "home_slug": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "postponed": {
+          "type": "boolean"
+        },
+        "result": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.FootballMatchday": {
+      "properties": {
+        "end": {
+          "type": "string"
+        },
+        "match_count": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "selected": {
+          "type": "boolean"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "start": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.FootballOptionsResponse": {
+      "properties": {
+        "event": {
+          "type": "string"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.FootballEvent"
+          },
+          "type": "array"
+        },
+        "matchdays": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.FootballMatchday"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.FootballStanding": {
+      "properties": {
+        "draws": {
+          "type": "integer"
+        },
+        "goal_difference": {
+          "type": "string"
+        },
+        "goals_against": {
+          "type": "string"
+        },
+        "goals_for": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        },
+        "league": {
+          "type": "string"
+        },
+        "losses": {
+          "type": "integer"
+        },
+        "played": {
+          "type": "integer"
+        },
+        "points": {
+          "type": "integer"
+        },
+        "position": {
+          "type": "integer"
+        },
+        "qualification": {
+          "type": "string"
+        },
+        "team": {
+          "type": "string"
+        },
+        "team_code": {
+          "type": "string"
+        },
+        "team_slug": {
+          "type": "string"
+        },
+        "wins": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.GuessingGameClue": {
+      "properties": {
+        "image": {
+          "type": "string"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.GuessingGameDataResponse": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "game_name": {
+          "type": "string"
+        },
+        "game_slug": {
+          "type": "string"
+        },
+        "instances": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.GuessingGameInstance"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.GuessingGameEntitiesResponse": {
+      "properties": {
+        "entities": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.GuessingGameEntity"
+          },
+          "type": "array"
+        },
+        "game_slug": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.GuessingGameEntity": {
+      "properties": {
+        "age_at_death": {
+          "type": "integer"
+        },
+        "alias1": {
+          "type": "string"
+        },
+        "brand": {
+          "type": "string"
+        },
+        "conference": {
+          "type": "string"
+        },
+        "date_of_birth": {
+          "type": "string"
+        },
+        "dead": {
+          "type": "string"
+        },
+        "division": {
+          "type": "string"
+        },
+        "experience": {
+          "type": "string"
+        },
+        "gender": {
+          "type": "string"
+        },
+        "hall_of_fame": {
+          "type": "string"
+        },
+        "height_in_inches": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "identifier": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "position": {
+          "type": "string"
+        },
+        "team": {
+          "type": "string"
+        },
+        "touchdowns": {
+          "type": "integer"
+        },
+        "uniform": {
+          "type": "integer"
+        },
+        "wrestlemania_appearances": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.GuessingGameInstance": {
+      "properties": {
+        "clues": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.GuessingGameClue"
+          },
+          "type": "array"
+        },
+        "date": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "original_image": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.GuessingGameOption": {
+      "properties": {
+        "game_slug": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.GuessingGamesResponse": {
+      "properties": {
+        "games": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.GuessingGameOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.NBAQueriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.NBAQueryCategory"
+          },
+          "type": "array"
+        },
+        "category": {
+          "enum": [
+            "player-stat",
+            "player-vs-team"
+          ],
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.NBAQueryItem"
+          },
+          "type": "array"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.NBAQueryCategory": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "id": {
+          "enum": [
+            "player-stat",
+            "player-vs-team"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.NBAQueryItem": {
+      "properties": {
+        "category": {
+          "enum": [
+            "player-stat",
+            "player-vs-team"
+          ],
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.NavigationGroup": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.SectionLink"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.PageFilter": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.PageFilterValue"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.PageFilterValue": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "selected": {
+          "type": "boolean"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.PageGroup": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.PageView"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.PageMenu": {
+      "properties": {
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.PageGroup"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.PageOptionsResponse": {
+      "properties": {
+        "filters": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.PageFilter"
+          },
+          "type": "array"
+        },
+        "menus": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.PageMenu"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "sports": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.PageView"
+          },
+          "type": "array"
+        },
+        "tabs": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.PageView"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "views": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.PageView"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.PageView": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.PlayerSeasonStats": {
+      "properties": {
+        "event_type": {
+          "type": "string"
+        },
+        "games_played": {
+          "type": "integer"
+        },
+        "games_started": {
+          "type": "integer"
+        },
+        "metrics": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "season": {
+          "type": "integer"
+        },
+        "team": {
+          "$ref": "#/definitions/sportskeeda.PlayerStatsTeam"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.PlayerStatsResponse": {
+      "properties": {
+        "event_types": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.PageFilterValue"
+          },
+          "type": "array"
+        },
+        "records": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.PlayerSeasonStats"
+          },
+          "type": "array"
+        },
+        "selected_event_type": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "sport": {
+          "type": "string"
+        },
+        "stat_fields": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.PlayerStatsTeam": {
+      "properties": {
+        "abbreviation": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.ProfileFact": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.ProfileResponse": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "facts": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.ProfileFact"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "news": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.FeedItem"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.QuizCategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.QuizCategory"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.QuizCategory": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.QuizChoice": {
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.QuizQuestion": {
+      "properties": {
+        "image": {
+          "type": "string"
+        },
+        "number": {
+          "type": "integer"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.QuizChoice"
+          },
+          "type": "array"
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.QuizResponse": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "questions": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.QuizQuestion"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "time_limit_seconds": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "version_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.QuizSummary": {
+      "properties": {
+        "image": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "time_limit": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.QuizzesResponse": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.QuizSummary"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.SalaryBreakdown": {
+      "properties": {
+        "base_salary": {
+          "type": "integer"
+        },
+        "guaranteed": {
+          "type": "integer"
+        },
+        "option_bonus": {
+          "type": "integer"
+        },
+        "other_bonus": {
+          "type": "integer"
+        },
+        "per_game_bonus": {
+          "type": "integer"
+        },
+        "roster_bonus": {
+          "type": "integer"
+        },
+        "signing_bonus": {
+          "type": "integer"
+        },
+        "workout_bonus": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.SalaryCapPlayer": {
+      "properties": {
+        "breakdown": {
+          "$ref": "#/definitions/sportskeeda.SalaryBreakdown"
+        },
+        "cap_number": {
+          "type": "integer"
+        },
+        "cut_post_june_1_cap_saving": {
+          "type": "integer"
+        },
+        "cut_post_june_1_dead_money": {
+          "type": "integer"
+        },
+        "cut_pre_june_1_cap_saving": {
+          "type": "integer"
+        },
+        "cut_pre_june_1_dead_money": {
+          "type": "integer"
+        },
+        "extension_cap_saving": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "restructure_cap_saving": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "trade_post_june_1_cap_saving": {
+          "type": "integer"
+        },
+        "trade_post_june_1_dead_money": {
+          "type": "integer"
+        },
+        "trade_pre_june_1_cap_saving": {
+          "type": "integer"
+        },
+        "trade_pre_june_1_dead_money": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.SalaryCapResponse": {
+      "properties": {
+        "active_cap_spend": {
+          "type": "integer"
+        },
+        "cap_space": {
+          "type": "integer"
+        },
+        "dead_money": {
+          "type": "integer"
+        },
+        "order": {
+          "type": "string"
+        },
+        "players": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.SalaryCapPlayer"
+          },
+          "type": "array"
+        },
+        "q": {
+          "type": "string"
+        },
+        "salary_cap": {
+          "type": "integer"
+        },
+        "season": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "sort_by": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "no_data"
+          ],
+          "type": "string"
+        },
+        "team": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.ScheduleMatch": {
+      "properties": {
+        "competition": {
+          "type": "string"
+        },
+        "date_time": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string"
+        },
+        "score_1": {
+          "type": "string"
+        },
+        "score_2": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "team_1": {
+          "type": "string"
+        },
+        "team_2": {
+          "type": "string"
+        },
+        "venue": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.SectionLink": {
+      "properties": {
+        "external": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.SectionsResponse": {
+      "properties": {
+        "navigation": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.NavigationGroup"
+          },
+          "type": "array"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.SportSection"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.SitemapItem": {
+      "properties": {
+        "last_modified": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.SitemapItemsResponse": {
+      "properties": {
+        "has_more": {
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.SitemapItem"
+          },
+          "type": "array"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "sitemap_url": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.SitemapSource": {
+      "properties": {
+        "last_modified": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.SitemapsResponse": {
+      "properties": {
+        "sources": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.SitemapSource"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.SportSection": {
+      "properties": {
+        "last_modified": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.StandingsOptionsResponse": {
+      "properties": {
+        "conferences": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.PageView"
+          },
+          "type": "array"
+        },
+        "seasons": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.TableCell": {
+      "properties": {
+        "slug": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.TablesResponse": {
+      "properties": {
+        "matches": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.ScheduleMatch"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "tables": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.DataTable"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "views": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.PageView"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.TaxonomyResult": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "path_slug": {
+          "type": "string"
+        },
+        "post_count": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "taxonomy": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.TaxonomySearchResponse": {
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.TaxonomyResult"
+          },
+          "type": "array"
+        },
+        "taxonomies": {
+          "items": {
+            "enum": [
+              "category",
+              "event",
+              "team",
+              "player",
+              "wiki",
+              "wiki_tag"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.TopicBlock": {
+      "properties": {
+        "alt": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "embed_url": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.TopicListItem"
+          },
+          "type": "array"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.TopicLink"
+          },
+          "type": "array"
+        },
+        "ordered": {
+          "type": "boolean"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "$ref": "#/definitions/sportskeeda.TopicTableCell"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "paragraph",
+            "heading",
+            "list",
+            "table",
+            "image",
+            "embed"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.TopicLink": {
+      "properties": {
+        "slug": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.TopicListItem": {
+      "properties": {
+        "links": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.TopicLink"
+          },
+          "type": "array"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.TopicResponse": {
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "author_slug": {
+          "type": "string"
+        },
+        "blocks": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.TopicBlock"
+          },
+          "type": "array"
+        },
+        "last_modified": {
+          "type": "string"
+        },
+        "related": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.FeedItem"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.TopicTableCell": {
+      "properties": {
+        "colspan": {
+          "type": "integer"
+        },
+        "header": {
+          "type": "boolean"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.TopicLink"
+          },
+          "type": "array"
+        },
+        "rowspan": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.TradeValuePlayer": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "position": {
+          "type": "string"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "team": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.TradeValuesResponse": {
+      "properties": {
+        "limit": {
+          "type": "integer"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "next_offset": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "players": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.TradeValuePlayer"
+          },
+          "type": "array"
+        },
+        "position": {
+          "type": "string"
+        },
+        "scoring": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "superflex": {
+          "type": "boolean"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "updated_at": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.Transaction": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "from_team": {
+          "$ref": "#/definitions/sportskeeda.TransactionParty"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "player": {
+          "$ref": "#/definitions/sportskeeda.TransactionPerson"
+        },
+        "positions": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.TransactionPosition"
+          },
+          "type": "array"
+        },
+        "team": {
+          "$ref": "#/definitions/sportskeeda.TransactionParty"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.TransactionMonth": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.TransactionParty": {
+      "properties": {
+        "abbr": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.TransactionPerson": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.TransactionPosition": {
+      "properties": {
+        "abbr": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.TransactionTeam": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.TransactionsOptionsResponse": {
+      "properties": {
+        "months": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.TransactionMonth"
+          },
+          "type": "array"
+        },
+        "season": {
+          "type": "integer"
+        },
+        "seasons": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "teams": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.TransactionTeam"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.TransactionsResponse": {
+      "properties": {
+        "has_more": {
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.Transaction"
+          },
+          "type": "array"
+        },
+        "month": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "season": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.VideoItem": {
+      "properties": {
+        "channel": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.VideoResponse": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "poster": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "stream_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.VideosResponse": {
+      "properties": {
+        "channels": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.PageView"
+          },
+          "type": "array"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.VideoItem"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.WikiActivityResponse": {
+      "properties": {
+        "activities": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.WikiContribution"
+          },
+          "type": "array"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "sort_by": {
+          "type": "string"
+        },
+        "total_items": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "wiki": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.WikiArticleResponse": {
+      "properties": {
+        "authors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "paragraphs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "section": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "wiki": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.WikiCategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.WikiCategory"
+          },
+          "type": "array"
+        },
+        "wiki": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.WikiCategory": {
+      "properties": {
+        "children": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.WikiCategory"
+          },
+          "type": "array"
+        },
+        "path_slug": {
+          "type": "string"
+        },
+        "sequence": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "taxonomy_id": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.WikiContribution": {
+      "properties": {
+        "author_name": {
+          "type": "string"
+        },
+        "author_slug": {
+          "type": "string"
+        },
+        "bytes_added": {
+          "type": "string"
+        },
+        "bytes_removed": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key of the row the typed fields do not\nmodel (internal identifiers and account fields included).",
+          "type": "object"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "parent_wiki_name": {
+          "type": "string"
+        },
+        "parent_wiki_slug": {
+          "type": "string"
+        },
+        "path_slug": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "taxonomy_name": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "version_number": {
+          "type": "integer"
+        },
+        "words_added": {
+          "type": "string"
+        },
+        "words_removed": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.WikiContributorsResponse": {
+      "properties": {
+        "contributors": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.WikiContribution"
+          },
+          "type": "array"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "sort_by": {
+          "type": "string"
+        },
+        "total_items": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "wiki": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.WikiIssue": {
+      "properties": {
+        "created_at": {
+          "type": "string"
+        },
+        "creator_ip": {
+          "description": "CreatorIP is the submitter IP address Sportskeeda sends with each issue,\nreturned as given (maintainer decision 2026-11-30).",
+          "type": "string"
+        },
+        "creator_name": {
+          "type": "string"
+        },
+        "creator_slug": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "last_opened_at": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.WikiIssuesResponse": {
+      "properties": {
+        "closed_issues_count": {
+          "type": "integer"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.WikiIssue"
+          },
+          "type": "array"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "opened_issues_count": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "wiki": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.WikiOption": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "taxonomy_id": {
+          "type": "string"
+        },
+        "taxonomy_slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.WikiOptionsResponse": {
+      "properties": {
+        "wikis": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.WikiOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.WikiPageItem": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "meta": {
+          "$ref": "#/definitions/sportskeeda.WikiPageMeta"
+        },
+        "path_slug": {
+          "type": "string"
+        },
+        "post_count": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "taxonomy": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.WikiPageMeta": {
+      "properties": {
+        "issues_count": {
+          "type": "integer"
+        },
+        "last_updated": {
+          "type": "string"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "ratings": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.WikiPagesResponse": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/sportskeeda.WikiPageItem"
+          },
+          "type": "array"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "sort_by": {
+          "type": "string"
+        },
+        "total_items": {
+          "type": "integer"
+        },
+        "wiki": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportskeeda.WikiSummaryResponse": {
+      "properties": {
+        "open_issues_count": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "total_activity_count": {
+          "type": "integer"
+        },
+        "total_contributor_count": {
+          "type": "integer"
+        },
+        "wiki": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/sportskeeda/article": {
+      "get": {
+        "description": "Returns public article metadata and body paragraphs for a Sportskeeda article slug. Discovered slugs may contain case-preserving percent-encoded characters. A canonical Sportskeeda URL remains accepted for existing clients. Provide exactly one of slug or url; use /sportskeeda/sections and /sportskeeda/sitemaps for topic discovery.",
+        "operationId": "sportskeeda-article",
+        "parameters": [
+          {
+            "description": "Sportskeeda article path without host; preferred over url",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "football/rumor-psg-handed-major-lionel-messi-injury-scare-ahead-bayern-munich-clash-latest-fitness-update-reports"
+          },
+          {
+            "description": "Canonical Sportskeeda article URL; alternative to slug",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.sportskeeda.com/football/rumor-psg-handed-major-lionel-messi-injury-scare-ahead-bayern-munich-clash-latest-fitness-update-reports"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.articleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Sportskeeda article",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/author": {
+      "get": {
+        "description": "Returns a Sportskeeda author's profile, looked up by `slug` (for example `sripad`) or canonical `url`; at least one is required. The response has the name and the articles listed on the profile, each with title and URL, and can also carry `biography`, `role` and `image_url`.",
+        "operationId": "sportskeeda-author",
+        "parameters": [
+          {
+            "description": "Sportskeeda author slug, e.g. sripad",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "sripad"
+          },
+          {
+            "description": "Canonical Sportskeeda /author/<slug> URL; alternative to slug",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.sportskeeda.com/author/sripad"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaAuthorResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Sportskeeda author profile",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/college-basketball-schedule": {
+      "get": {
+        "description": "Returns all games and published scores for the requested date and season from Sportskeeda's first-party JSON feed. Discover valid season values with college-basketball-schedule-options. The upstream conference filter is currently unreliable and this endpoint does not accept it.",
+        "operationId": "sportskeeda-college-basketball-schedule",
+        "parameters": [
+          {
+            "description": "Game date in YYYY-MM-DD format",
+            "in": "query",
+            "name": "date",
+            "required": true,
+            "type": "string",
+            "x-example": "2026-11-02"
+          },
+          {
+            "description": "Season starting year returned by college-basketball-schedule-options",
+            "in": "query",
+            "name": "season",
+            "required": true,
+            "type": "integer",
+            "x-example": 2026
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaCollegeBasketballScheduleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Sportskeeda college basketball games for a date",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/college-basketball-schedule-options": {
+      "get": {
+        "description": "Reads Sportskeeda's current college basketball schedule configuration. It returns every season from the published minimum through the current schedule season and the date-picker window. The conference selector is shown by the site, but its current-season feed metadata is incomplete.",
+        "operationId": "sportskeeda-college-basketball-schedule-options",
+        "parameters": [
+          {
+            "description": "A season starting year from the live seasons list; defaults to the current schedule season",
+            "in": "query",
+            "name": "season",
+            "type": "integer",
+            "x-example": 2026
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaCollegeBasketballScheduleOptionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover college basketball schedule seasons and date window",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/cricket-commentary": {
+      "get": {
+        "description": "Returns the current commentary feed. To page to older events, pass a 24-character lowercase hexadecimal cursor from an event in /sportskeeda/cricket-match's commentary field (the full feed may contain zero-filled IDs); language then selects an upstream language. The match page's commentary selector offers en, hi, ta, te, and bho. Language without cursor is rejected because the upstream feed ignores it.",
+        "operationId": "sportskeeda-cricket-commentary",
+        "parameters": [
+          {
+            "description": "Host-free match path returned by /sportskeeda/schedule",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "live-cricket-score/india-vs-west-indies-2nd-odi-30-september-2026"
+          },
+          {
+            "description": "Nonzero 24-character lowercase hexadecimal commentary ID from /sportskeeda/cricket-match commentary",
+            "in": "query",
+            "name": "cursor",
+            "type": "string",
+            "x-example": "6abba0970c04cda719d37b18"
+          },
+          {
+            "description": "Older-comment language; valid only with cursor",
+            "enum": [
+              "en",
+              "hi",
+              "ta",
+              "te",
+              "bho"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaCricketCommentaryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Sportskeeda cricket ball-by-ball commentary",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/cricket-match": {
+      "get": {
+        "description": "Returns the public scorecard, innings, teams, squads, player data, and latest commentary for a cricket match slug discovered from /sportskeeda/schedule. Betting fields are excluded.",
+        "operationId": "sportskeeda-cricket-match",
+        "parameters": [
+          {
+            "description": "Host-free match path returned by /sportskeeda/schedule",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "live-cricket-score/india-vs-west-indies-2nd-odi-30-september-2026"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaCricketMatchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Sportskeeda cricket match center",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/depth-chart": {
+      "get": {
+        "description": "Returns every team and listed position/player from the live NFL depth chart. Players and team detail pages include slugs when Sportskeeda links them.",
+        "operationId": "sportskeeda-depth-chart",
+        "parameters": [
+          {
+            "description": "Must be nfl/depth-chart",
+            "enum": [
+              "nfl/depth-chart"
+            ],
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "nfl/depth-chart"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaDepthChartResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the NFL depth chart for all teams",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/draft-picks": {
+      "get": {
+        "description": "Reads the complete public draft JSON asset, not only the rows initially visible on the page. Filter by year, round, position or player name. Discover each team's exact filter values with draft-picks-options. Source history and latest available year are published by Sportskeeda and may lag the current season.",
+        "operationId": "sportskeeda-draft-picks",
+        "parameters": [
+          {
+            "description": "NFL team draft-picks page path without host",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "nfl/san-francisco-49ers/draft-picks"
+          },
+          {
+            "description": "Year from draft-picks-options; omit for all years",
+            "in": "query",
+            "name": "year",
+            "type": "integer",
+            "x-example": 2025
+          },
+          {
+            "description": "Exact round from draft-picks-options; historical special labels are accepted",
+            "in": "query",
+            "name": "round",
+            "type": "string",
+            "x-example": "1"
+          },
+          {
+            "description": "Exact position from draft-picks-options",
+            "in": "query",
+            "name": "position",
+            "type": "string",
+            "x-example": "QB"
+          },
+          {
+            "description": "Case-insensitive player-name substring, at most 100 characters",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "Purdy"
+          },
+          {
+            "description": "Page number, 1-1000; default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Records per page, 1-500; default 100",
+            "in": "query",
+            "name": "per_page",
+            "type": "integer",
+            "x-example": 100
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaDraftPicksResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get all historical NFL team draft picks from Sportskeeda",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/draft-picks-options": {
+      "get": {
+        "description": "Reads the public draft JSON asset named by the team page and returns every available year, round and position, including historical special rounds. Team page slugs are discoverable from page-options on an NFL team overview.",
+        "operationId": "sportskeeda-draft-picks-options",
+        "parameters": [
+          {
+            "description": "NFL team draft-picks page path without host",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "nfl/san-francisco-49ers/draft-picks"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaDraftPicksOptionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover an NFL team's complete Sportskeeda draft filters",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/event-calendar": {
+      "get": {
+        "description": "Returns all events from the embedded Sports Calendar, optionally filtered by an offered region-specific sport, one or more offered months, or an inclusive date range. Discover the current region, sport, and month values through /sportskeeda/event-calendar-options.",
+        "operationId": "sportskeeda-event-calendar",
+        "parameters": [
+          {
+            "default": "us",
+            "description": "Calendar region",
+            "enum": [
+              "us",
+              "india"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string"
+          },
+          {
+            "description": "Exact sport label offered for the selected region; see event-calendar-options",
+            "enum": [
+              "NFL",
+              "Football",
+              "MLB",
+              "College Football",
+              "NBA",
+              "College Basketball",
+              "NHL",
+              "WNBA",
+              "Golf",
+              "Tennis",
+              "NASCAR",
+              "WWE",
+              "Boxing",
+              "UFC",
+              "MMA",
+              "Formula 1",
+              "College Baseball",
+              "IndyCar",
+              "AEW",
+              "MotoGP",
+              "Wrestling",
+              "Cricket",
+              "Table Tennis",
+              "Chess",
+              "Kabaddi",
+              "Hockey",
+              "Badminton",
+              "Athletics"
+            ],
+            "in": "query",
+            "name": "sport",
+            "type": "string"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "One or more offered calendar months in YYYY-MM format; repeat this parameter for multiple months",
+            "in": "query",
+            "items": {
+              "enum": [
+                "2026-09",
+                "2026-10",
+                "2026-11",
+                "2026-12"
+              ],
+              "type": "string"
+            },
+            "name": "month",
+            "type": "array"
+          },
+          {
+            "description": "Inclusive range start in YYYY-MM-DD; provide together with end_date",
+            "in": "query",
+            "name": "start_date",
+            "type": "string",
+            "x-example": "2026-09-01"
+          },
+          {
+            "description": "Inclusive range end in YYYY-MM-DD; provide together with start_date",
+            "in": "query",
+            "name": "end_date",
+            "type": "string",
+            "x-example": "2026-09-30"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaEventCalendarResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Sportskeeda regional sports calendar events",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/event-calendar-options": {
+      "get": {
+        "description": "Lists the regions (`us` and `india`) of the Sportskeeda event calendar, each with the sport names and `YYYY-MM` months currently on offer. Takes no parameters. Pass the exact `region`, `sport` and `month` values to `/sportskeeda/event-calendar`; no year parameter exists.",
+        "operationId": "sportskeeda-event-calendar-options",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaEventCalendarOptionsResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Sportskeeda calendar regions, sports, and months",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/feed": {
+      "get": {
+        "description": "Fetches the public article cards for a Sportskeeda section, event, team-news, or player-news slug. Page pagination is accepted only when the source advertises it.",
+        "operationId": "sportskeeda-feed",
+        "parameters": [
+          {
+            "description": "Sportskeeda path without host, such as wwe, go/epl, or player/jannik-sinner/news",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "wwe"
+          },
+          {
+            "default": 1,
+            "description": "Source page, for feeds with pagination; defaults to 1",
+            "in": "query",
+            "maximum": 1000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaFeedResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get articles from a Sportskeeda section or topic",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/football-data": {
+      "get": {
+        "description": "Returns first-party football widget fixtures and standings. Event and optional matchday must be offered by football-options. Omit matchday for the widget's selected round. Scores and standings reflect upstream data, which may be stale.",
+        "operationId": "sportskeeda-football-data",
+        "parameters": [
+          {
+            "description": "Tournament slug from football-options; current selector: featured, epl, uefa-champions-league, uefa-nations-league, la-liga, ligue-1, mls, bundesliga",
+            "in": "query",
+            "name": "event",
+            "required": true,
+            "type": "string",
+            "x-example": "epl"
+          },
+          {
+            "description": "Round slug from football-options for the selected event",
+            "in": "query",
+            "name": "matchday",
+            "type": "string",
+            "x-example": "round-5"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaFootballDataResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get football fixtures and standings",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/football-options": {
+      "get": {
+        "description": "Lists the live football widget's tournament selector. With event, follows the full previous/next matchday chain and returns every currently offered round slug. The discovered values feed sportskeeda-football-data.",
+        "operationId": "sportskeeda-football-options",
+        "parameters": [
+          {
+            "description": "Live tournament slug; current selector: featured, epl, uefa-champions-league, uefa-nations-league, la-liga, ligue-1, mls, bundesliga. Omit to list tournaments only",
+            "in": "query",
+            "name": "event",
+            "type": "string",
+            "x-example": "epl"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaFootballOptionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover football tournaments and matchdays",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/guessing-game": {
+      "get": {
+        "description": "Returns the public clues and image metadata for a discovered player-guessing game and ISO date. The answer is omitted so the endpoint does not reveal the active puzzle solution.",
+        "operationId": "sportskeeda-guessing-game",
+        "parameters": [
+          {
+            "description": "Discovered host-free game page path",
+            "enum": [
+              "wwe/brainbuster-wwe-player-guessing-game",
+              "nfl/gridle-nfl-player-guessing-game"
+            ],
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "wwe/brainbuster-wwe-player-guessing-game"
+          },
+          {
+            "description": "Puzzle date in YYYY-MM-DD format",
+            "in": "query",
+            "name": "date",
+            "required": true,
+            "type": "string",
+            "x-example": "2026-09-30"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaGuessingGameResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Sportskeeda daily guessing-game puzzle",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/guessing-game-entities": {
+      "get": {
+        "description": "Returns the live public entity list used by a discovered player-guessing game, including the game-specific team, position, and profile fields.",
+        "operationId": "sportskeeda-guessing-game-entities",
+        "parameters": [
+          {
+            "description": "Discovered host-free game page path",
+            "enum": [
+              "wwe/brainbuster-wwe-player-guessing-game",
+              "nfl/gridle-nfl-player-guessing-game"
+            ],
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "wwe/brainbuster-wwe-player-guessing-game"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaGuessingGameEntitiesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List players for a Sportskeeda guessing game",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/guessing-games": {
+      "get": {
+        "description": "Lists the player-guessing games currently linked on Sportskeeda. Each has a display `name`, a host-free page `slug` such as `wwe/brainbuster-wwe-player-guessing-game`, and its `game_slug`. Pass `slug` to `/sportskeeda/guessing-game` or `/sportskeeda/guessing-game-entities`. Takes no parameters.",
+        "operationId": "sportskeeda-guessing-games",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaGuessingGamesResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Sportskeeda player-guessing games",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/nba-queries": {
+      "get": {
+        "description": "Pages through the server-rendered questions on Sportskeeda's Top NBA Queries page. Slugs are host-free and can be passed to sportskeeda_page_data for the linked player stats table. The live category directory is returned on every page.",
+        "operationId": "sportskeeda-nba-queries",
+        "parameters": [
+          {
+            "description": "Optional category id",
+            "enum": [
+              "player-stat",
+              "player-vs-team"
+            ],
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based result offset",
+            "in": "query",
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "default": 100,
+            "description": "Page size; 0 or omitted defaults to 100, maximum is 500",
+            "in": "query",
+            "maximum": 500,
+            "minimum": 0,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaNBAQueriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Sportskeeda NBA player query pages",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/news": {
+      "get": {
+        "description": "Returns the current public Sportskeeda news sitemap entries. Use /sportskeeda/sections to discover all navigation groups and sports landing pages, and /sportskeeda/taxonomy-search to search categories, events, teams, players, wiki pages, and wiki tags.",
+        "operationId": "sportskeeda-news",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.newsResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Sportskeeda's latest news",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/page-data": {
+      "get": {
+        "description": "Returns team, player, roster, leaderboard, ranking, depth, playoff, and game-log tables. NFL team stats include team-leader cards, player-category tables, and Basic, Advanced, and Expert team tables. Season and type are accepted only if offered by the selected page; discover their values with page-options. Player game-log seasons use their discovered season-specific path and return every table offered by the page; NFL category tabs are listed by page-options. College-football schedule slugs accept a discovered conference slug and filter the schedule rows; an offered group with no games on that week returns status no_data. The trade value chart has a separate endpoint. A page with no structured tables returns an upstream error.",
+        "operationId": "sportskeeda-page-data",
+        "parameters": [
+          {
+            "description": "Sportskeeda path without host",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "nfl/team-stat/net-yards-per-game-leaders"
+          },
+          {
+            "description": "Season year offered by this page's page-options filter",
+            "in": "query",
+            "name": "season",
+            "type": "integer",
+            "x-example": 2026
+          },
+          {
+            "description": "Season phase offered by this page's page-options filter; leaderboard pages offer pre, regular, post",
+            "in": "query",
+            "name": "type",
+            "type": "string",
+            "x-example": "regular"
+          },
+          {
+            "description": "College-football schedule conference slug from page-options",
+            "enum": [
+              "all-conferences",
+              "all-fbs-i-a",
+              "atlantic-coast",
+              "big-ten",
+              "mid-american",
+              "pac-12",
+              "southeastern",
+              "independents-fbs",
+              "big-12",
+              "conference-usa",
+              "mountain-west",
+              "sun-belt",
+              "aac",
+              "all-fcs-i-aa",
+              "big-sky",
+              "missouri-valley",
+              "ivy-league",
+              "mid-eastern-athletic",
+              "ohio-valley",
+              "patriot-league",
+              "pioneer-league",
+              "southern",
+              "southland",
+              "swac",
+              "northeast",
+              "independents-fcs",
+              "big-south",
+              "caa",
+              "united-athletic"
+            ],
+            "in": "query",
+            "name": "conference",
+            "type": "string",
+            "x-example": "big-ten"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaTablesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Sportskeeda structured sports tables",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/page-options": {
+      "get": {
+        "description": "Returns the page's live contextual menus, team and ranking links, tabs, schedule views, and every currently offered select-filter value. Leaderboard category and metric values carry their destination slugs. College-football schedule pages expose the client-side conference selector here.",
+        "operationId": "sportskeeda-page-options",
+        "parameters": [
+          {
+            "description": "Sportskeeda path without host",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "nfl"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaPageOptionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Sportskeeda page menus and filters",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/player-stats": {
+      "get": {
+        "description": "Returns the season stats for an NFL or NBA player stats page. Without event_type, returns all event phases offered by that page's selector. NBA data may contain extra phases that the page does not offer; these are excluded. Discover the current event_type values with sportskeeda-page-options for the same slug.",
+        "operationId": "sportskeeda-player-stats",
+        "parameters": [
+          {
+            "description": "NFL or NBA player stats path without host",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "nfl/jacoby-brissett/stats"
+          },
+          {
+            "description": "Event phase offered by this player's stats-event-type-dropdown; NFL offers 0,1,2,3 and NBA offers 0,1,2",
+            "enum": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "in": "query",
+            "name": "event_type",
+            "type": "string",
+            "x-example": "1"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaPlayerStatsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NFL or NBA player season stats across event phases",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/profile": {
+      "get": {
+        "description": "Returns a Sportskeeda player or team profile by host-free `slug`, such as `player/jannik-sinner` or `nfl/green-bay-packers`. The response has its name, `kind`, a description, fact rows as name and value pairs (names vary by sport), and any news cards. A page without fact rows returns an upstream error.",
+        "operationId": "sportskeeda-profile",
+        "parameters": [
+          {
+            "description": "Sportskeeda player or team profile path without host",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "player/jannik-sinner"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaProfileResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Sportskeeda player or team profile",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/quiz": {
+      "get": {
+        "description": "Returns public question prompts and choice text from a quiz page, sorted by question number. The source does not expose correct answers in its anonymous page data; answer checking and user submissions are not included.",
+        "operationId": "sportskeeda-quiz",
+        "parameters": [
+          {
+            "description": "Sportskeeda quiz path without host, discovered through /sportskeeda/quizzes",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "wwe/quiz/how-well-know-cody-rhodes"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaQuizResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Sportskeeda quiz definition",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/quiz-categories": {
+      "get": {
+        "description": "Lists the quiz categories currently linked from Sportskeeda's quiz hub, each with a `name` and a host-free `slug` such as `cricket/quiz`. Pass a `slug` to `sportskeeda-quizzes`. Takes no parameters, and the list changes with the site, so fetch it rather than assuming fixed categories.",
+        "operationId": "sportskeeda-quiz-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaQuizCategoriesResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List current Sportskeeda quiz categories",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/quizzes": {
+      "get": {
+        "description": "Returns public quiz cards for one category path discovered through /sportskeeda/quiz-categories. The source currently renders its first quiz page; page pagination is not exposed because the visible page links currently repeat the same cards.",
+        "operationId": "sportskeeda-quizzes",
+        "parameters": [
+          {
+            "description": "Sportskeeda quiz category path without host",
+            "enum": [
+              "anime/quiz",
+              "cricket/quiz",
+              "daily-soaps/quiz",
+              "esports/quiz",
+              "fortnite/quiz",
+              "minecraft/quiz",
+              "movies/quiz",
+              "pokemon/quiz",
+              "shows/quiz",
+              "tennis/quiz",
+              "wwe/quiz"
+            ],
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "anime/quiz"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaQuizzesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List quizzes in a Sportskeeda category",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/salary-cap": {
+      "get": {
+        "description": "Returns the source's published season, team totals, every player cap scenario and expanded salary breakdown. The site's player search and sortable columns are applied to the complete server-rendered rows. The published season may lag the current season.",
+        "operationId": "sportskeeda-salary-cap",
+        "parameters": [
+          {
+            "description": "NFL team salary-cap page path without host",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "nfl/san-francisco-49ers/salary-cap"
+          },
+          {
+            "description": "Case-insensitive player-name substring, at most 100 characters",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "Purdy"
+          },
+          {
+            "description": "Sortable column; omit to preserve source order",
+            "enum": [
+              "player",
+              "cap_number",
+              "cut_pre_june_1_dead_money",
+              "cut_pre_june_1_cap_saving",
+              "cut_post_june_1_dead_money",
+              "cut_post_june_1_cap_saving",
+              "trade_pre_june_1_dead_money",
+              "trade_pre_june_1_cap_saving",
+              "trade_post_june_1_dead_money",
+              "trade_post_june_1_cap_saving",
+              "restructure_cap_saving",
+              "extension_cap_saving"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string"
+          },
+          {
+            "description": "Sort direction; requires sort_by; default asc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "order",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaSalaryCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NFL team salary-cap figures from Sportskeeda",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/schedule": {
+      "get": {
+        "description": "Returns a Sportskeeda fixtures or schedule page by host-free `slug`, such as `nfl/schedule` or `cricket/schedule`. Cricket and football give `matches` with teams, time, status, score, competition, venue and result; other sports give `tables` with `columns` and `rows`. An empty fixture widget returns `status` `no_matches`.",
+        "operationId": "sportskeeda-schedule",
+        "parameters": [
+          {
+            "description": "Sportskeeda schedule path without host",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "nfl/schedule"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaTablesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Sportskeeda fixtures and results",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/sections": {
+      "get": {
+        "description": "Returns the live parent/child navigation tree, including external destinations marked explicitly, plus every public sports landing URL from Sportskeeda's sports sitemap.",
+        "operationId": "sportskeeda-sections",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaSectionsResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Sportskeeda sections and topics",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/sitemap-items": {
+      "get": {
+        "description": "Returns canonical URLs and host-free path slugs from one sitemap discovered by /sportskeeda/sitemaps. Returned path slugs preserve case and percent-encode unusual characters. A sitemap_url remains accepted for existing callers. Provide exactly one; the source is checked against the live index and robots sitemap list on each call.",
+        "operationId": "sportskeeda-sitemap-items",
+        "parameters": [
+          {
+            "description": "Sitemap slug returned by /sportskeeda/sitemaps; preferred",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "tournaments.xml"
+          },
+          {
+            "description": "Exact sitemap URL; alternative to slug",
+            "in": "query",
+            "name": "sitemap_url",
+            "type": "string",
+            "x-example": "https://www.sportskeeda.com/tournaments.xml"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based item offset",
+            "in": "query",
+            "maximum": 1000000,
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "default": 100,
+            "description": "Page size from 1 to 500; defaults to 100",
+            "in": "query",
+            "maximum": 500,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaSitemapItemsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Page through a Sportskeeda sitemap",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/sitemaps": {
+      "get": {
+        "description": "Returns Sportskeeda's current public sitemaps. Pass a returned slug to /sportskeeda/sitemap-items to page through its complete URL set.",
+        "operationId": "sportskeeda-sitemaps",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaSitemapsResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Sportskeeda sitemap sources",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/standings": {
+      "get": {
+        "description": "Returns Sportskeeda standings or rankings tables for a host-free `slug`, such as `nfl/standings`, with column labels, rows, linked cell slugs and view slugs. `season` (starting year, 2013 to 2026) applies only to college basketball standings. The current college basketball season returns `status` `no_data` with empty `tables`.",
+        "operationId": "sportskeeda-standings",
+        "parameters": [
+          {
+            "description": "Sportskeeda standings or rankings path without host",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "nfl/standings"
+          },
+          {
+            "description": "College basketball season starting year; live values from standings-options",
+            "enum": [
+              2026,
+              2025,
+              2024,
+              2023,
+              2022,
+              2021,
+              2020,
+              2019,
+              2018,
+              2017,
+              2016,
+              2015,
+              2014,
+              2013
+            ],
+            "in": "query",
+            "name": "season",
+            "type": "integer",
+            "x-example": 2025
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaTablesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Sportskeeda standings or rankings",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/standings-options": {
+      "get": {
+        "description": "Lists the seasons and conferences available for Sportskeeda college basketball standings. `slug` is required and must be `college-basketball/college-basketball-standings`. Without `season` you get all offered season years and the current season's conferences; with it, that season's conferences, each with a name and a slug usable as the standings `slug`.",
+        "operationId": "sportskeeda-standings-options",
+        "parameters": [
+          {
+            "description": "College basketball standings slug",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "college-basketball/college-basketball-standings"
+          },
+          {
+            "description": "A live-offered starting year; selects its conference list",
+            "enum": [
+              2026,
+              2025,
+              2024,
+              2023,
+              2022,
+              2021,
+              2020,
+              2019,
+              2018,
+              2017,
+              2016,
+              2015,
+              2014,
+              2013
+            ],
+            "in": "query",
+            "name": "season",
+            "type": "integer",
+            "x-example": 2025
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaStandingsOptionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Sportskeeda college standings seasons and conferences",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/taxonomy-search": {
+      "get": {
+        "description": "Calls Sportskeeda's anonymous frontend taxonomy search across categories, events, teams, players, wiki pages, and wiki tags. The upstream UI always searches all six types; the q phrase is sanitized and capped at 100 characters just like the site.",
+        "operationId": "sportskeeda-taxonomy-search",
+        "parameters": [
+          {
+            "description": "Search phrase; punctuation is replaced with spaces and the result is capped at 100 characters",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "nfl draft"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaTaxonomySearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Sportskeeda categories and entities",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/topic": {
+      "get": {
+        "description": "Returns ordered prose, headings, lists, tables, images and embeds from a public topic, event, team or player overview page, plus available byline, modification text and related stories. Discover slugs with /sportskeeda/sitemap-items using tags.xml, tournaments.xml, teams.xml, players.xml or us-sitemap.xml. Pages without a CMS body return an upstream error.",
+        "operationId": "sportskeeda-topic",
+        "parameters": [
+          {
+            "description": "Canonical Sportskeeda topic, event, team or player path without host",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "football/jurgen-klopp"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaTopicResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Sportskeeda topic or entity overview's full content",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/trade-values": {
+      "get": {
+        "description": "Reads the same anonymous JSON asset as the public chart. Returns source update time, ranks, values, and linked player slugs. The All position includes all source rows, including positions not displayed as chart sections. Discover current chart and filter choices with page-options.",
+        "operationId": "sportskeeda-trade-values",
+        "parameters": [
+          {
+            "description": "Chart path without host",
+            "enum": [
+              "nfl/fantasy-football-trade-value-charts",
+              "nfl/dynasty-trade-value-charts"
+            ],
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "nfl/fantasy-football-trade-value-charts"
+          },
+          {
+            "default": "All",
+            "description": "Displayed position section; defaults to All",
+            "enum": [
+              "All",
+              "QB",
+              "RB",
+              "WR",
+              "TE"
+            ],
+            "in": "query",
+            "name": "position",
+            "type": "string"
+          },
+          {
+            "default": "ppr",
+            "description": "Scoring system; defaults to ppr",
+            "enum": [
+              "ppr",
+              "non_ppr",
+              "0.5_ppr"
+            ],
+            "in": "query",
+            "name": "scoring",
+            "type": "string"
+          },
+          {
+            "default": false,
+            "description": "Use superflex chart; defaults to false",
+            "in": "query",
+            "name": "superflex",
+            "type": "boolean"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based player offset",
+            "in": "query",
+            "maximum": 1000000,
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "default": 100,
+            "description": "Page size from 1 to 500",
+            "in": "query",
+            "maximum": 500,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaTradeValuesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NFL redraft or dynasty trade values",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/transactions": {
+      "get": {
+        "description": "Reads the first-party public transaction feed in month-sized windows, avoiding its 10000-row broad-range cap. Discover accepted seasons, months, and team slugs with sportskeeda-transactions-options.",
+        "operationId": "sportskeeda-transactions",
+        "parameters": [
+          {
+            "description": "Host-free page slug; nfl/transactions or an NFL team transactions slug",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "nfl/dallas-cowboys/transactions"
+          },
+          {
+            "description": "Season start year; current live choices: 2020,2021,2022,2023,2024,2025,2026; defaults to current",
+            "enum": [
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025,
+              2026
+            ],
+            "in": "query",
+            "name": "season",
+            "type": "integer"
+          },
+          {
+            "description": "MMYYYY month code from transactions-options for the selected season; current live union is listed here",
+            "enum": [
+              "022020",
+              "032020",
+              "042020",
+              "052020",
+              "062020",
+              "072020",
+              "082020",
+              "092020",
+              "102020",
+              "112020",
+              "122020",
+              "012021",
+              "022021",
+              "032021",
+              "042021",
+              "052021",
+              "062021",
+              "072021",
+              "082021",
+              "092021",
+              "102021",
+              "112021",
+              "122021",
+              "012022",
+              "022022",
+              "032022",
+              "042022",
+              "052022",
+              "062022",
+              "072022",
+              "082022",
+              "092022",
+              "102022",
+              "112022",
+              "122022",
+              "012023",
+              "022023",
+              "032023",
+              "042023",
+              "052023",
+              "062023",
+              "072023",
+              "082023",
+              "092023",
+              "102023",
+              "112023",
+              "122023",
+              "012024",
+              "022024",
+              "032024",
+              "042024",
+              "052024",
+              "062024",
+              "072024",
+              "082024",
+              "092024",
+              "102024",
+              "112024",
+              "122024",
+              "012025",
+              "022025",
+              "032025",
+              "042025",
+              "052025",
+              "062025",
+              "072025",
+              "082025",
+              "092025",
+              "102025",
+              "112025",
+              "122025",
+              "012026",
+              "022026",
+              "032026",
+              "042026",
+              "052026",
+              "062026",
+              "072026",
+              "082026",
+              "092026"
+            ],
+            "in": "query",
+            "name": "month",
+            "required": true,
+            "type": "string",
+            "x-example": "092026"
+          },
+          {
+            "description": "Page number, 1-1000; default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Records per page, 1-500; default 100",
+            "in": "query",
+            "name": "per_page",
+            "type": "integer",
+            "x-example": 100
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaTransactionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get complete monthly NFL league or team transactions",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/transactions-options": {
+      "get": {
+        "description": "Discovers the complete live NFL transaction season list, months for the selected season, and all team transaction page slugs. Use these values with sportskeeda-transactions.",
+        "operationId": "sportskeeda-transactions-options",
+        "parameters": [
+          {
+            "description": "Season start year; current live choices: 2020,2021,2022,2023,2024,2025,2026; defaults to current",
+            "enum": [
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025,
+              2026
+            ],
+            "in": "query",
+            "name": "season",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaTransactionsOptionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List NFL transaction seasons, months and team slugs",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/video": {
+      "get": {
+        "description": "Returns metadata for one Sportskeeda video page by host-free `slug`, such as `cricket/sunil-naraine-batting-cpl`: its id, title, poster image, stream URL and, when available, a description. A page without a video player returns an upstream error, and stream availability can depend on geography.",
+        "operationId": "sportskeeda-video",
+        "parameters": [
+          {
+            "description": "Individual Sportskeeda video page path without host",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "cricket/sunil-naraine-batting-cpl"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaVideoResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Sportskeeda video metadata",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/videos": {
+      "get": {
+        "description": "Lists video cards from Sportskeeda's main video library, or from a listing given by `slug` (default `videos`, for example `go/epl/videos`). Items have a title, slug, URL, and thumbnail, duration and channel when present. The response also lists channels with their slugs. An empty or blocked listing returns an upstream error.",
+        "operationId": "sportskeeda-videos",
+        "parameters": [
+          {
+            "default": "videos",
+            "description": "Video listing path without host; defaults to videos",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "go/epl/videos"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaVideosResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Sportskeeda videos and channels",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/wiki-activity": {
+      "get": {
+        "description": "Returns the public accepted activity history for one Wiki article, with bounded pagination and the page's live sort fields. The source page slug is obtained from sportskeeda-wiki-pages.",
+        "operationId": "sportskeeda-wiki-activity",
+        "parameters": [
+          {
+            "description": "Host-free Wiki page path_slug from sportskeeda-wiki-pages",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "minecraft-wiki/achievements"
+          },
+          {
+            "default": 1,
+            "description": "1-based page",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 50,
+            "description": "Activity items per page",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "default": "desc",
+            "description": "Sort direction",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "default": "updated_at",
+            "description": "Activity sort field",
+            "enum": [
+              "author_name",
+              "updated_at"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaWikiActivityResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List accepted edits for a Sportskeeda Wiki page",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/wiki-article": {
+      "get": {
+        "description": "Returns the rendered article title, metadata, and body paragraphs. Pass the path_slug returned by sportskeeda-wiki-pages; URL and host input are not accepted.",
+        "operationId": "sportskeeda-wiki-article",
+        "parameters": [
+          {
+            "description": "Host-free Wiki page path_slug from sportskeeda-wiki-pages",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "minecraft-wiki/achievements"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaWikiArticleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Sportskeeda Wiki article",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/wiki-categories": {
+      "get": {
+        "description": "Returns the nested category menu of one Sportskeeda Wiki project, chosen by `wiki` (`minecraft`, `terraria`, `naruto`, `tiktok`, `youtube`, `gta`, `one-piece` or `sk-communities`). Each category has a title, slug, `path_slug`, taxonomy id, sequence and `children`. Category names, ids and paths change over time.",
+        "operationId": "sportskeeda-wiki-categories",
+        "parameters": [
+          {
+            "description": "Project slug returned by sportskeeda-wiki-options",
+            "enum": [
+              "minecraft",
+              "terraria",
+              "naruto",
+              "tiktok",
+              "youtube",
+              "gta",
+              "one-piece",
+              "sk-communities"
+            ],
+            "in": "query",
+            "name": "wiki",
+            "required": true,
+            "type": "string",
+            "x-example": "minecraft"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaWikiCategoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Sportskeeda Wiki categories",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/wiki-contributors": {
+      "get": {
+        "description": "Returns public accepted contributors for one Wiki article. The source page slug is obtained from sportskeeda-wiki-pages; every upstream key the typed rows do not model, user IP and account fields included, is returned in each row's extras.",
+        "operationId": "sportskeeda-wiki-contributors",
+        "parameters": [
+          {
+            "description": "Host-free Wiki page path_slug from sportskeeda-wiki-pages",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "minecraft-wiki/achievements"
+          },
+          {
+            "default": 1,
+            "description": "1-based page",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 50,
+            "description": "Contributors per page",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "default": "desc",
+            "description": "Sort direction",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "default": "contributions",
+            "description": "Contributor sort field",
+            "enum": [
+              "author_name",
+              "contributions",
+              "updated_at"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaWikiContributorsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List contributors to a Sportskeeda Wiki page",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/wiki-issues": {
+      "get": {
+        "description": "Returns public opened or closed issues for one Wiki article. The upstream also returns submitter IP addresses; this endpoint returns them as creator_ip.",
+        "operationId": "sportskeeda-wiki-issues",
+        "parameters": [
+          {
+            "description": "Host-free Wiki page path_slug from sportskeeda-wiki-pages",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "minecraft-wiki/achievements"
+          },
+          {
+            "default": 1,
+            "description": "1-based page",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 10,
+            "description": "Issues per page",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "default": "opened",
+            "description": "Issue status",
+            "enum": [
+              "opened",
+              "closed"
+            ],
+            "in": "query",
+            "name": "status",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaWikiIssuesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List reported issues for a Sportskeeda Wiki page",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/wiki-options": {
+      "get": {
+        "description": "Lists the Sportskeeda Wiki projects, each with a `slug`, display `name`, `taxonomy_id` and `taxonomy_slug`. Current slugs are `minecraft`, `terraria`, `naruto`, `tiktok`, `youtube`, `gta`, `one-piece` and `sk-communities`. Use a `slug` with `wiki-categories` and `wiki-pages`. Takes no parameters.",
+        "operationId": "sportskeeda-wiki-options",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaWikiOptionsResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Sportskeeda Wiki projects",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/wiki-pages": {
+      "get": {
+        "description": "Returns catalog pages for one Wiki project. Use path_slug as the preferred host-free slug for sportskeeda-wiki-article. total_items is the record count; the upstream field named total_pages is mislabelled and does not mean page count.",
+        "operationId": "sportskeeda-wiki-pages",
+        "parameters": [
+          {
+            "description": "Project slug returned by sportskeeda-wiki-options",
+            "enum": [
+              "minecraft",
+              "terraria",
+              "naruto",
+              "tiktok",
+              "youtube",
+              "gta",
+              "one-piece",
+              "sk-communities"
+            ],
+            "in": "query",
+            "name": "wiki",
+            "required": true,
+            "type": "string",
+            "x-example": "minecraft"
+          },
+          {
+            "default": 1,
+            "description": "1-based catalog page",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 10,
+            "description": "Items per page",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "default": "DESC",
+            "description": "Sort direction",
+            "enum": [
+              "ASC",
+              "DESC"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "default": "last_updated",
+            "description": "Catalog field to sort by",
+            "enum": [
+              "last_updated",
+              "page_size",
+              "ratings",
+              "issues_count"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string"
+          },
+          {
+            "description": "Title or page search text; sent upstream as searchText",
+            "in": "query",
+            "maxLength": 100,
+            "name": "search",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaWikiPagesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search and paginate Sportskeeda Wiki pages",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    },
+    "/sportskeeda/wiki-summary": {
+      "get": {
+        "description": "Returns accepted contributor and activity totals plus the open-issue count for one Wiki article. The source page slug is obtained from sportskeeda-wiki-pages.",
+        "operationId": "sportskeeda-wiki-summary",
+        "parameters": [
+          {
+            "description": "Host-free Wiki page path_slug from sportskeeda-wiki-pages",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "minecraft-wiki/achievements"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sportskeedaWikiSummaryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get community counts for a Sportskeeda Wiki page",
+        "tags": [
+          "sportskeeda"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "sportskeeda"
+    }
+  ]
+}
